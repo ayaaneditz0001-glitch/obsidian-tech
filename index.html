@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Obsidian Tech | Ayan Shamsi</title>
+<meta name="description" content="Discover Obsidian Tech, founded by Ayan Shamsi. Explore software, AI projects, digital products and the founder's personal portfolio.">
+<meta name="theme-color" content="#101010">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #101010;
+  --panel: #191919;
+  --gold: #d9b875;
+  --cream: #f5f0e7;
+  --muted: #aaa49a;
+  --border: rgba(217,184,117,.24);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 95px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(16,16,16,.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+}
+
+.nav {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  white-space: nowrap;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  object-fit: contain;
+  background: #222;
+}
+
+.gold { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 19px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+section { padding: 86px 0; }
+
+.hero {
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(217,184,117,.13), transparent 38%),
+    radial-gradient(ellipse at 10% 90%, rgba(255,255,255,.035), transparent 35%);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.22;
+}
+
+h1 {
+  max-width: 850px;
+  margin: 20px 0;
+  font-size: clamp(42px, 7vw, 76px);
+  letter-spacing: -1px;
+}
+
+h2 {
+  margin: 12px 0 18px;
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+h3 {
+  margin: 12px 0;
+  font-size: 23px;
+}
+
+p { color: var(--muted); }
+
+.hero-copy {
+  max-width: 650px;
+  font-size: 16px;
+}
+
+.actions, .socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.btn {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 19px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  color: #17130d;
+  background: var(--gold);
+}
+
+.btn-secondary:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.section-heading {
+  max-width: 690px;
+  margin-bottom: 32px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 22px;
+}
+
+.panel, .skill, .project {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.panel { padding: 29px; }
+
+.founder-mark {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 300px;
+  background: linear-gradient(145deg, #28241d, #171717 75%);
+}
+
+.initial {
+  color: var(--gold);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 68px;
+  line-height: 1.2;
+}
+
+.skills, .projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skill { padding: 22px; }
+
+.skill small, .project small {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1.3px;
+}
+
+.skill h3 { font-size: 20px; }
+
+.company-banner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.company-logo {
+  width: 88px;
+  height: 88px;
+  padding: 5px;
+  object-fit: contain;
+  background: #222;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.project {
+  min-height: 260px;
+  padding: 23px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project-icon {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 24px;
+  background: rgba(217,184,117,.08);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.project h3 { font-size: 23px; }
+
+.project p {
+  flex: 1;
+  font-size: 13px;
+}
+
+.project-link {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.project-link:hover { text-decoration: underline; }
+
+.status {
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.contact-panel {
+  padding: 36px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(140deg, #242119, #171717 70%);
+}
+
+footer {
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+@media (max-width: 780px) {
+  .nav {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 0;
+  }
+
+  .nav-links { gap: 12px; }
+
+  section { padding: 62px 0; }
+
+  .about-grid { grid-template-columns: 1fr; }
+
+  .skills, .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .skills, .projects { grid-template-columns: 1fr; }
+  .panel, .contact-panel { padding: 22px; }
+  .company-logo { width: 68px; height: 68px; }
+}
+</style>
+
+<!-- Structured data: founder and company are separate entities. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ayaaneditz0001-glitch.github.io/obsidian-tech/#ayan",
+      "name": "Ayan Shamsi",
+      "url": "https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/",
+      "jobTitle": "Founder of Obsidian Tech",
+      "worksFor": {
+        "@id": "https://ayaaneditz0001-glitch.github.io/obsidian-tech/#company"
+      },
+      "sameAs": [
+        "https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://ayaaneditz0001-glitch.github.io/obsidian-tech/#company",
+      "name": "Obsidian Tech",
+      "url": "https://ayaaneditz0001-glitch.github.io/obsidian-tech/",
+      "founder": {
+        "@id": "https://ayaaneditz0001-glitch.github.io/obsidian-tech/#ayan"
+      },
+      "sameAs": [
+        "https://www.instagram.com/obsidiantechofficial.01/"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Obsidian Tech home">
+      <img class="logo" src="obsidian-logo.png"
+           alt="Obsidian Tech logo"
+           onerror="this.style.display='none'">
+      <span>OBSIDIAN <span class="gold">TECH</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#founder">Founder</a>
+      <a href="#skills">Skills</a>
+      <a href="#company">Company</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">Software · AI · Digital Products</div>
+      <h1>Ideas become products. <span class="gold">Technology creates possibilities.</span></h1>
+      <p class="hero-copy">
+        Welcome to Obsidian Tech, a growing technology brand founded by
+        Ayan Shamsi. Explore software projects, AI tools and digital
+        creations developed under one roof.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">Explore Our Projects</a>
+        <a class="btn btn-secondary" href="#founder">Meet the Founder</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section id="founder">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">The person behind the work</div>
+        <h2>Meet <span class="gold">Ayan Shamsi.</span></h2>
+        <p>Creator, designer and developer building projects across
+           digital media and software.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="panel">
+          <h3>About Ayan</h3>
+          <p>
+            I work on video editing, photo editing, graphic design,
+            application development and software projects. I enjoy
+            turning ideas into practical digital experiences and
+            continuing to learn through building.
+          </p>
+          <p>
+            I am the founder of Obsidian Tech, where I showcase software,
+            AI tools and future digital products.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary"
+               href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/"
+               target="_blank" rel="noopener noreferrer">
+              View My Portfolio ↗
+            </a>
+
+            <a class="btn btn-secondary"
+               href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/"
+               target="_blank" rel="noopener noreferrer">
+              Explore ULRION AI ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="panel founder-mark">
+          <div class="eyebrow">Founder & Creator</div>
+          <div class="initial">AS.</div>
+          <h3>Ayan Shamsi</h3>
+          <p>Founder of Obsidian Tech</p>
+          <a class="project-link"
+             href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/"
+             target="_blank" rel="noopener noreferrer">
+            Visit Personal Website ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Creative meets technology</div>
+        <h2>Skills & <span class="gold">expertise.</span></h2>
+      </div>
+
+      <div class="skills">
+        <div class="skill"><small>01 / MEDIA</small><h3>Video Editing</h3></div>
+        <div class="skill"><small>02 / DESIGN</small><h3>Photo Editing</h3></div>
+        <div class="skill"><small>03 / DESIGN</small><h3>Graphic Design</h3></div>
+        <div class="skill"><small>04 / SOFTWARE</small><h3>App Development</h3></div>
+        <div class="skill"><small>05 / TECHNOLOGY</small><h3>API Development</h3></div>
+        <div class="skill"><small>06 / SOFTWARE</small><h3>Android & Windows</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPANY -->
+  <section id="company">
+    <div class="container">
+      <div class="company-banner">
+        <img class="company-logo"
+             src="obsidian-logo.png"
+             alt="Obsidian Tech logo"
+             onerror="this.style.visibility='hidden'">
+        <div>
+          <div class="eyebrow">The company</div>
+          <h2 style="margin-bottom:4px">Obsidian <span class="gold">Tech</span></h2>
+          <p style="margin-top:0">Founded by Ayan Shamsi</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="panel">
+          <h3>Our vision</h3>
+          <p>
+            Obsidian Tech is a growing technology brand focused on
+            software, AI tools, applications and digital products.
+            This website is the central showcase for our work and
+            future releases.
+          </p>
+          <a class="btn btn-secondary"
+             href="https://www.instagram.com/obsidiantechofficial.01/"
+             target="_blank" rel="noopener noreferrer">
+            Follow Obsidian Tech on Instagram ↗
+          </a>
+        </div>
+
+        <div class="panel">
+          <div class="eyebrow">Our approach</div>
+          <h3>Built with purpose.</h3>
+          <p>
+            We aim to learn, experiment and create digital experiences
+            that are useful, thoughtful and easy to explore.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Obsidian Tech showcase</div>
+        <h2>Software & <span class="gold">projects.</span></h2>
+        <p>
+          Explore our current project. More software cards can be updated
+          here as additional products are ready.
+        </p>
+      </div>
+
+      <div class="projects">
+
+        <!-- ULRION AI is the only project that opens a link. -->
+        <article class="project">
+          <div class="project-icon" aria-hidden="true">✦</div>
+          <h3>ULRION AI</h3>
+          <small>AI ASSISTANT</small>
+          <p>
+            An AI assistant project designed to help with searching,
+            creating and working with digital tools.
+          </p>
+          <a class="project-link"
+             href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/"
+             target="_blank" rel="noopener noreferrer">
+            Open ULRION AI ↗
+          </a>
+        </article>
+
+        <!-- Future cards are intentionally non-clickable. -->
+        <article class="project">
+          <div class="project-icon" aria-hidden="true">⌘</div>
+          <h3>Software Project 02</h3>
+          <small>COMING SOON</small>
+          <p>A space reserved for another software product.</p>
+          <span class="status">Details coming soon</span>
+        </article>
+
+        <article class="project">
+          <div class="project-icon" aria-hidden="true">◇</div>
+          <h3>Software Project 03</h3>
+          <small>COMING SOON</small>
+          <p>A future application or digital product from Obsidian Tech.</p>
+          <span class="status">Planned</span>
+        </article>
+
+        <article class="project">
+          <div class="project-icon" aria-hidden="true">▣</div>
+          <h3>Android Application</h3>
+          <small>FUTURE RELEASE</small>
+          <p>Reserved for an Android app when ready to showcase.</p>
+          <span class="status">Coming soon</span>
+        </article>
+
+        <article class="project">
+          <div class="project-icon" aria-hidden="true">⌘</div>
+          <h3>Windows Software</h3>
+          <small>FUTURE RELEASE</small>
+          <p>Reserved for a future Windows desktop application.</p>
+          <span class="status">Coming soon</span>
+        </article>
+
+        <article class="project">
+          <div class="project-icon" aria-hidden="true">＋</div>
+          <h3>More Projects</h3>
+          <small>GROWING COLLECTION</small>
+          <p>More software and digital products will be added here.</p>
+          <span class="status">Stay tuned</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-panel">
+        <div class="eyebrow">Connect with us</div>
+        <h2>Follow the <span class="gold">journey.</span></h2>
+        <p>Discover project updates and future releases from Obsidian Tech.</p>
+
+        <div class="socials">
+          <a class="btn btn-primary"
+             href="https://www.instagram.com/obsidiantechofficial.01/"
+             target="_blank" rel="noopener noreferrer">
+            Official Instagram ↗
+          </a>
+          <a class="btn btn-secondary"
+             href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/"
+             target="_blank" rel="noopener noreferrer">
+            Ayan's Portfolio ↗
+          </a>
+          <a class="btn btn-secondary"
+             href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/"
+             target="_blank" rel="noopener noreferrer">
+            ULRION AI ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <span>© <span id="year"></span> Obsidian Tech</span>
+    <span>Founded by Ayan Shamsi</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
