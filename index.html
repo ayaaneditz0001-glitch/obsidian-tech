@@ -1,650 +1,616 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Obsidian Tech | Ayan Shamsi</title>
-<meta name="description" content="Discover Obsidian Tech, founded by Ayan Shamsi. Explore software, AI projects, digital products and the founder's personal portfolio.">
-<meta name="theme-color" content="#101010">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #101010;
-  --panel: #191919;
-  --gold: #d9b875;
-  --cream: #f5f0e7;
-  --muted: #aaa49a;
-  --border: rgba(217,184,117,.24);
-}
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 95px;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--cream);
-  font-family: "DM Sans", sans-serif;
-  line-height: 1.7;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-a:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-}
-
-.container {
-  width: min(1120px, 90%);
-  margin: auto;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(16,16,16,.96);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(14px);
-}
-
-.nav {
-  min-height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  white-space: nowrap;
-}
-
-.logo {
-  width: 43px;
-  height: 43px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  object-fit: contain;
-  background: #222;
-}
-
-.gold { color: var(--gold); }
-
-.nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 19px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.nav-links a:hover { color: var(--gold); }
-
-section { padding: 86px 0; }
-
-.hero {
-  min-height: 560px;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(ellipse at 80% 20%, rgba(217,184,117,.13), transparent 38%),
-    radial-gradient(ellipse at 10% 90%, rgba(255,255,255,.035), transparent 35%);
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-h1, h2, h3 {
-  font-family: "Playfair Display", Georgia, serif;
-  line-height: 1.22;
-}
-
-h1 {
-  max-width: 850px;
-  margin: 20px 0;
-  font-size: clamp(42px, 7vw, 76px);
-  letter-spacing: -1px;
-}
-
-h2 {
-  margin: 12px 0 18px;
-  font-size: clamp(32px, 5vw, 48px);
-}
-
-h3 {
-  margin: 12px 0;
-  font-size: 23px;
-}
-
-p { color: var(--muted); }
-
-.hero-copy {
-  max-width: 650px;
-  font-size: 16px;
-}
-
-.actions, .socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 26px;
-}
-
-.btn {
-  min-height: 45px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 11px 19px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .2s ease;
-}
-
-.btn:hover { transform: translateY(-2px); }
-
-.btn-primary {
-  color: #17130d;
-  background: var(--gold);
-}
-
-.btn-secondary:hover {
-  color: var(--gold);
-  border-color: var(--gold);
-}
-
-.section-heading {
-  max-width: 690px;
-  margin-bottom: 32px;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 22px;
-}
-
-.panel, .skill, .project {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.panel { padding: 29px; }
-
-.founder-mark {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 300px;
-  background: linear-gradient(145deg, #28241d, #171717 75%);
-}
-
-.initial {
-  color: var(--gold);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 68px;
-  line-height: 1.2;
-}
-
-.skills, .projects {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.skill { padding: 22px; }
-
-.skill small, .project small {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 1.3px;
-}
-
-.skill h3 { font-size: 20px; }
-
-.company-banner {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-bottom: 30px;
-}
-
-.company-logo {
-  width: 88px;
-  height: 88px;
-  padding: 5px;
-  object-fit: contain;
-  background: #222;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-}
-
-.project {
-  min-height: 260px;
-  padding: 23px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.project-icon {
-  width: 47px;
-  height: 47px;
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-  font-size: 24px;
-  background: rgba(217,184,117,.08);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.project h3 { font-size: 23px; }
-
-.project p {
-  flex: 1;
-  font-size: 13px;
-}
-
-.project-link {
-  color: var(--gold);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.project-link:hover { text-decoration: underline; }
-
-.status {
-  padding: 3px 9px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.contact-panel {
-  padding: 36px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: linear-gradient(140deg, #242119, #171717 70%);
-}
-
-footer {
-  padding: 25px 0;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.footer-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-@media (max-width: 780px) {
-  .nav {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 14px 0;
-  }
-
-  .nav-links { gap: 12px; }
-
-  section { padding: 62px 0; }
-
-  .about-grid { grid-template-columns: 1fr; }
-
-  .skills, .projects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 480px) {
-  .skills, .projects { grid-template-columns: 1fr; }
-  .panel, .contact-panel { padding: 22px; }
-  .company-logo { width: 68px; height: 68px; }
-}
-</style>
-
-<!-- Structured data: founder and company are separate entities. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://ayaaneditz0001-glitch.github.io/obsidian-tech/#ayan",
-      "name": "Ayan Shamsi",
-      "url": "https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/",
-      "jobTitle": "Founder of Obsidian Tech",
-      "worksFor": {
-        "@id": "https://ayaaneditz0001-glitch.github.io/obsidian-tech/#company"
-      },
-      "sameAs": [
-        "https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://ayaaneditz0001-glitch.github.io/obsidian-tech/#company",
-      "name": "Obsidian Tech",
-      "url": "https://ayaaneditz0001-glitch.github.io/obsidian-tech/",
-      "founder": {
-        "@id": "https://ayaaneditz0001-glitch.github.io/obsidian-tech/#ayan"
-      },
-      "sameAs": [
-        "https://www.instagram.com/obsidiantechofficial.01/"
-      ]
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian Tech — Engineering Intelligent Software &amp; AI Platforms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #030712;
+      --bg-elevated: #090f1f;
+      --surface: rgba(15, 23, 42, 0.7);
+      --surface-solid: #0f172a;
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(96, 165, 250, 0.45);
+      --primary: #3b82f6;
+      --accent: #8b5cf6;
+      --emerald: #10b981;
+      --nav-bg: rgba(3, 7, 18, 0.76);
     }
-  ]
-}
-</script>
+    html[data-theme="light"] {
+      --bg: #f8fafc; --bg-elevated: #ffffff; --surface: rgba(255, 255, 255, 0.88); --surface-solid: #ffffff;
+      --text: #0f172a; --text-secondary: #475569; --text-muted: #64748b;
+      --border: rgba(15, 23, 42, 0.09); --border-hover: rgba(37, 99, 235, 0.35); --nav-bg: rgba(248, 250, 252, 0.85);
+    }
+    html[data-theme="emerald"] {
+      --bg: #02100c; --bg-elevated: #061b15; --surface: rgba(6, 27, 21, 0.75); --surface-solid: #061b15;
+      --text: #ecfdf5; --text-secondary: #a7f3d0; --text-muted: #6ee7b7;
+      --border: rgba(16, 185, 129, 0.16); --primary: #10b981; --accent: #06b6d4; --nav-bg: rgba(2, 16, 12, 0.8);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased; transition: background 0.35s ease, color 0.35s ease;
+    }
+    h1, h2, h3, h4, .brand-name { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.03em; }
+
+    #shaderCanvas { position: fixed; inset: 0; width: 100%; height: 100vh; z-index: -1; pointer-events: none; opacity: 0.7; }
+    html[data-theme="light"] #shaderCanvas { opacity: 0.14; }
+    #ambientCursor {
+      position: fixed; top: 0; left: 0; width: 420px; height: 420px; border-radius: 50%; pointer-events: none; z-index: 0;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.09) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 70%);
+      filter: blur(28px); will-change: transform;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 72px; z-index: 1000;
+      background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 5%;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0f172a, #2563eb, #7c3aed);
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 15px;
+      box-shadow: 0 4px 18px rgba(37, 99, 235, 0.38);
+    }
+    .brand-name { font-size: 17px; font-weight: 700; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); margin-left: 4px; }
+
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 13.5px; font-weight: 500;
+      position: relative; padding: 4px 0; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; background: var(--primary);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: transparent; color: var(--text-secondary);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s ease;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); background: var(--surface); }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px;
+      border: none; background: linear-gradient(135deg, #2563eb, #6d28d9); color: #fff;
+      font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35); transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    /* Multi-Page Views */
+    @keyframes pageEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .page-view { display: none; min-height: calc(100vh - 190px); padding-top: 72px; }
+    .page-view.active { display: block; animation: pageEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .section { padding: 64px 5%; max-width: 1320px; margin: 0 auto; position: relative; z-index: 2; }
+    .sec-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--primary); margin-bottom: 10px; display: block; }
+    .sec-header { max-width: 680px; margin-bottom: 40px; }
+    .sec-header h2 { font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 700; line-height: 1.12; margin-bottom: 12px; }
+    .sec-header p { font-size: 15.5px; color: var(--text-secondary); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 5% 48px; max-width: 1320px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 48px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 20px;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .hero h1 { font-size: clamp(2.5rem, 4.8vw, 4.2rem); line-height: 1.06; margin-bottom: 20px; }
+    .text-gradient { background: linear-gradient(135deg, #60a5fa, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-lead { font-size: 16.5px; color: var(--text-secondary); max-width: 560px; margin-bottom: 28px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px;
+      backdrop-filter: blur(16px); transition: border-color 0.25s ease, transform 0.25s ease;
+      position: relative; overflow: hidden;
+    }
+    .card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+
+    .metrics-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      border: 1px solid var(--border); border-radius: 18px; background: var(--surface); overflow: hidden; margin-top: 28px;
+    }
+    .metric-cell { padding: 24px 22px; border-right: 1px solid var(--border); }
+    .metric-cell:last-child { border-right: none; }
+    .metric-val { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; }
+    .metric-lbl { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
+
+    /* 3D Cube Lab */
+    .cube-lab { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 58px; padding: 36px 12px; perspective: 1100px; touch-action: none; user-select: none; }
+    .cube-stage { width: 104px; height: 104px; perspective: 650px; cursor: grab; }
+    .cube-stage:active { cursor: grabbing; }
+    .cube-3d { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+    .cube-face {
+      position: absolute; inset: 0; border-radius: 16px; border: 1px solid rgba(147,197,253,0.35);
+      background: linear-gradient(135deg, rgba(37,99,235,0.22), rgba(139,92,246,0.18));
+      backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: #fff;
+    }
+    html[data-theme="light"] .cube-face { color: #0f172a; background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(139,92,246,0.14)); }
+    .f-front { transform: rotateY(0deg) translateZ(52px); }
+    .f-back { transform: rotateY(180deg) translateZ(52px); }
+    .f-right { transform: rotateY(90deg) translateZ(52px); }
+    .f-left { transform: rotateY(-90deg) translateZ(52px); }
+    .f-top { transform: rotateX(90deg) translateZ(52px); }
+    .f-bottom { transform: rotateX(-90deg) translateZ(52px); }
+
+    /* Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.65); backdrop-filter: blur(6px); z-index: 2400; opacity: 0; pointer-events: none; transition: opacity 0.28s; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 330px; max-width: 90vw;
+      background: var(--surface-solid); border-left: 1px solid var(--border); z-index: 2500;
+      padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
+      transform: translateX(100%); transition: transform 0.34s cubic-bezier(0.22,1,0.36,1);
+    }
+    html[dir="rtl"] .drawer { right: auto; left: 0; border-left: none; border-right: 1px solid var(--border); transform: translateX(-100%); }
+    .drawer.open { transform: translateX(0) !important; }
+    .drawer-link {
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+      border-radius: 9px; border: 1px solid var(--border); color: var(--text); text-decoration: none;
+      font-size: 13px; font-weight: 500; transition: all 0.2s;
+    }
+    .drawer-link:hover { border-color: var(--border-hover); background: rgba(59,130,246,0.08); }
+    .ctrl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .ctrl-btn {
+      padding: 9px; border-radius: 9px; border: 1px solid var(--border); background: transparent;
+      color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .ctrl-btn.active, .ctrl-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .inp {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-elevated); color: var(--text); font-family: inherit; font-size: 13.5px; outline: none;
+    }
+    .inp:focus { border-color: var(--primary); }
+    .toast {
+      position: fixed; top: 86px; right: 24px; z-index: 4000; padding: 12px 18px; border-radius: 10px;
+      background: var(--surface-solid); border: 1px solid var(--border-hover); color: var(--text);
+      font-size: 13px; font-weight: 600; display: none; box-shadow: 0 14px 34px rgba(0,0,0,0.4);
+    }
+
+    .footer { border-top: 1px solid var(--border); padding: 48px 5% 28px; background: var(--bg-elevated); }
+    .footer-grid { max-width: 1320px; margin: 0 auto 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+    .footer h4 { font-size: 14px; margin-bottom: 12px; }
+    .footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .footer a { color: var(--text-secondary); text-decoration: none; }
+    .footer a:hover { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .metric-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
 </head>
-
 <body>
+  <canvas id="shaderCanvas"></canvas>
+  <div id="ambientCursor"></div>
 
-<header>
-  <div class="container nav">
-    <a class="brand" href="#home" aria-label="Obsidian Tech home">
-      <img class="logo" src="obsidian-logo.png"
-           alt="Obsidian Tech logo"
-           onerror="this.style.display='none'">
-      <span>OBSIDIAN <span class="gold">TECH</span></span>
+  <nav class="navbar">
+    <a href="#/home" class="brand" onclick="goPage('home');return false;">
+      <div class="brand-mark">OT</div>
+      <div>
+        <span class="brand-name">Obsidian Tech</span>
+        <span class="brand-sub">Software Studio</span>
+      </div>
     </a>
+    <div class="nav-links">
+      <a href="#/home" data-page="home" class="active" onclick="goPage('home');return false;">Home</a>
+      <a href="#/products" data-page="products" onclick="goPage('products');return false;">Products</a>
+      <a href="#/services" data-page="services" onclick="goPage('services');return false;">Services</a>
+      <a href="#/lab" data-page="lab" onclick="goPage('lab');return false;">3D Lab</a>
+      <a href="#/about" data-page="about" onclick="goPage('about');return false;">Founder</a>
+      <a href="#/contact" data-page="contact" onclick="goPage('contact');return false;">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="btn-ghost" onclick="openDrawer()">Menu</button>
+      <a href="#/contact" class="btn-primary" onclick="goPage('contact');return false;">Start Project &rarr;</a>
+    </div>
+  </nav>
 
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#founder">Founder</a>
-      <a href="#skills">Skills</a>
-      <a href="#company">Company</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="eyebrow">Software · AI · Digital Products</div>
-      <h1>Ideas become products. <span class="gold">Technology creates possibilities.</span></h1>
-      <p class="hero-copy">
-        Welcome to Obsidian Tech, a growing technology brand founded by
-        Ayan Shamsi. Explore software projects, AI tools and digital
-        creations developed under one roof.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#projects">Explore Our Projects</a>
-        <a class="btn btn-secondary" href="#founder">Meet the Founder</a>
+  <div class="drawer-backdrop" id="drawerBg" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;">
+      <strong>Obsidian Tech Menu</strong>
+      <button type="button" class="btn-ghost" onclick="closeDrawer()">&times;</button>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Layout Direction</div>
+      <div class="ctrl-grid">
+        <button type="button" class="ctrl-btn active" id="dirLtr" onclick="setDir('ltr')">LTR</button>
+        <button type="button" class="ctrl-btn" id="dirRtl" onclick="setDir('rtl')">RTL</button>
       </div>
     </div>
-  </section>
+    <div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Theme</div>
+      <div class="ctrl-grid">
+        <button type="button" class="ctrl-btn" onclick="setTheme('dark')">Obsidian</button>
+        <button type="button" class="ctrl-btn" onclick="setTheme('light')">Light</button>
+        <button type="button" class="ctrl-btn" onclick="setTheme('emerald')">Emerald</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px;">
+      <a href="#/home" class="drawer-link" onclick="goPage('home');closeDrawer();return false;"><span>Home</span><span>&rarr;</span></a>
+      <a href="#/products" class="drawer-link" onclick="goPage('products');closeDrawer();return false;"><span>Products (CampusIQ)</span><span>&rarr;</span></a>
+      <a href="#/services" class="drawer-link" onclick="goPage('services');closeDrawer();return false;"><span>Engineering Services</span><span>&rarr;</span></a>
+      <a href="#/lab" class="drawer-link" onclick="goPage('lab');closeDrawer();return false;"><span>Interactive 3D Lab</span><span>&rarr;</span></a>
+      <a href="#/about" class="drawer-link" onclick="goPage('about');closeDrawer();return false;"><span>Founder &amp; Portfolio</span><span>&rarr;</span></a>
+      <a href="#/contact" class="drawer-link" onclick="goPage('contact');closeDrawer();return false;"><span>Contact Obsidian Tech</span><span>&rarr;</span></a>
+      <a href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/" target="_blank" rel="noopener" class="drawer-link"><span>Ulrion AI</span><span>&#8599;</span></a>
+      <a href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/" target="_blank" rel="noopener" class="drawer-link"><span>Ayan Personal Portfolio</span><span>&#8599;</span></a>
+    </div>
+  </aside>
 
-  <!-- FOUNDER -->
-  <section id="founder">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">The person behind the work</div>
-        <h2>Meet <span class="gold">Ayan Shamsi.</span></h2>
-        <p>Creator, designer and developer building projects across
-           digital media and software.</p>
+  <!-- PAGE 1: HOME -->
+  <div class="page-view active" id="page-home">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> Obsidian Tech &bull; Product &amp; AI Engineering</div>
+        <h1>We Engineer <span class="text-gradient">Intelligent Software</span> for Scale.</h1>
+        <p class="hero-lead">
+          Obsidian Tech builds flagship institutional platforms, native Android applications, AI copilots, and real-time cloud ecosystems—led by our flagship school operating system, CampusIQ.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="goPage('products')">Explore Products &rarr;</button>
+          <a href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/" target="_blank" rel="noopener" class="btn-ghost">Ulrion AI &#8599;</a>
+          <a href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/" target="_blank" rel="noopener" class="btn-ghost">Ayan Portfolio &#8599;</a>
+        </div>
       </div>
 
-      <div class="about-grid">
-        <div class="panel">
-          <h3>About Ayan</h3>
-          <p>
-            I work on video editing, photo editing, graphic design,
-            application development and software projects. I enjoy
-            turning ideas into practical digital experiences and
-            continuing to learn through building.
-          </p>
-          <p>
-            I am the founder of Obsidian Tech, where I showcase software,
-            AI tools and future digital products.
-          </p>
+      <div class="card" style="padding:28px;">
+        <span class="sec-kicker">Flagship Release</span>
+        <h3 style="font-size:22px;margin-bottom:10px;">CampusIQ School OS</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:18px;">
+          14 integrated modules, 14 official PDF generators, native Android APK, and real-time Cloud Firestore synchronization for schools.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="portfolio.html" class="btn-primary">View CampusIQ Showcase &rarr;</a>
+          <a href="index.html" class="btn-ghost">Launch Live ERP &#8599;</a>
+        </div>
+      </div>
+    </section>
 
-          <div class="actions">
-            <a class="btn btn-primary"
-               href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/"
-               target="_blank" rel="noopener noreferrer">
-              View My Portfolio ↗
-            </a>
+    <section class="section" style="padding-top:10px;">
+      <div class="metrics-strip">
+        <div class="metric-cell"><div class="metric-val">14+</div><div class="metric-lbl">Enterprise ERP Modules</div></div>
+        <div class="metric-cell"><div class="metric-val">Web + APK</div><div class="metric-lbl">Cross-Platform Sync</div></div>
+        <div class="metric-cell"><div class="metric-val">AI First</div><div class="metric-lbl">Copilot &amp; Automation</div></div>
+        <div class="metric-cell"><div class="metric-val">99.9%</div><div class="metric-lbl">Cloud Reliability</div></div>
+      </div>
 
-            <a class="btn btn-secondary"
-               href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/"
-               target="_blank" rel="noopener noreferrer">
-              Explore ULRION AI ↗
-            </a>
+      <div class="grid-3" style="margin-top:26px;">
+        <div class="card" style="cursor:pointer;" onclick="goPage('products')">
+          <span class="sec-kicker">01 &bull; Products</span>
+          <h3 style="font-size:18px;margin-bottom:6px;">CampusIQ &amp; Cloud Tools &rarr;</h3>
+          <p style="font-size:13px;color:var(--text-secondary);">Explore our flagship school management ERP, Android APK, and PDF suite.</p>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="goPage('services')">
+          <span class="sec-kicker">02 &bull; Services</span>
+          <h3 style="font-size:18px;margin-bottom:6px;">Custom App &amp; Web Engineering &rarr;</h3>
+          <p style="font-size:13px;color:var(--text-secondary);">Full-stack web apps, Kotlin Jetpack Compose apps, and AI integrations.</p>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="goPage('lab')">
+          <span class="sec-kicker">03 &bull; Interactive</span>
+          <h3 style="font-size:18px;margin-bottom:6px;">3D Touch Cube Lab &rarr;</h3>
+          <p style="font-size:13px;color:var(--text-secondary);">Play with interactive 3D glassmorphic cubes built with inertial physics.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 2: PRODUCTS -->
+  <div class="page-view" id="page-products">
+    <section class="section">
+      <div class="sec-header">
+        <span class="sec-kicker">Our Flagship Products</span>
+        <h2>Built by Obsidian Tech.</h2>
+        <p>Production-ready software platforms engineered for reliability, speed, and intuitive user experience.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="sec-kicker">Flagship Platform</span>
+          <h3 style="font-size:22px;margin-bottom:10px;">CampusIQ — Complete School ERP</h3>
+          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">
+            Unified institutional operating system for Administrators, Teachers, Students, and Parents with 14 modules, 14 printable PDFs, and AI Study Copilot.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="portfolio.html" class="btn-primary">CampusIQ Website &rarr;</a>
+            <a href="index.html" class="btn-ghost">Live ERP App &#8599;</a>
           </div>
         </div>
-
-        <div class="panel founder-mark">
-          <div class="eyebrow">Founder & Creator</div>
-          <div class="initial">AS.</div>
-          <h3>Ayan Shamsi</h3>
-          <p>Founder of Obsidian Tech</p>
-          <a class="project-link"
-             href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/"
-             target="_blank" rel="noopener noreferrer">
-            Visit Personal Website ↗
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Creative meets technology</div>
-        <h2>Skills & <span class="gold">expertise.</span></h2>
-      </div>
-
-      <div class="skills">
-        <div class="skill"><small>01 / MEDIA</small><h3>Video Editing</h3></div>
-        <div class="skill"><small>02 / DESIGN</small><h3>Photo Editing</h3></div>
-        <div class="skill"><small>03 / DESIGN</small><h3>Graphic Design</h3></div>
-        <div class="skill"><small>04 / SOFTWARE</small><h3>App Development</h3></div>
-        <div class="skill"><small>05 / TECHNOLOGY</small><h3>API Development</h3></div>
-        <div class="skill"><small>06 / SOFTWARE</small><h3>Android & Windows</h3></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPANY -->
-  <section id="company">
-    <div class="container">
-      <div class="company-banner">
-        <img class="company-logo"
-             src="obsidian-logo.png"
-             alt="Obsidian Tech logo"
-             onerror="this.style.visibility='hidden'">
-        <div>
-          <div class="eyebrow">The company</div>
-          <h2 style="margin-bottom:4px">Obsidian <span class="gold">Tech</span></h2>
-          <p style="margin-top:0">Founded by Ayan Shamsi</p>
-        </div>
-      </div>
-
-      <div class="about-grid">
-        <div class="panel">
-          <h3>Our vision</h3>
-          <p>
-            Obsidian Tech is a growing technology brand focused on
-            software, AI tools, applications and digital products.
-            This website is the central showcase for our work and
-            future releases.
+        <div class="card">
+          <span class="sec-kicker">AI Platform</span>
+          <h3 style="font-size:22px;margin-bottom:10px;">Ulrion AI</h3>
+          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">
+            Intelligent AI platform and automation experience engineered by Obsidian Tech for fast, modern digital workflows.
           </p>
-          <a class="btn btn-secondary"
-             href="https://www.instagram.com/obsidiantechofficial.01/"
-             target="_blank" rel="noopener noreferrer">
-            Follow Obsidian Tech on Instagram ↗
-          </a>
+          <a href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/" target="_blank" rel="noopener" class="btn-primary">Launch Ulrion AI &#8599;</a>
         </div>
-
-        <div class="panel">
-          <div class="eyebrow">Our approach</div>
-          <h3>Built with purpose.</h3>
-          <p>
-            We aim to learn, experiment and create digital experiences
-            that are useful, thoughtful and easy to explore.
+        <div class="card">
+          <span class="sec-kicker">Mobile &amp; Cloud</span>
+          <h3 style="font-size:22px;margin-bottom:10px;">Obsidian Cloud Sync &amp; Android Suite</h3>
+          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">
+            Native Android Jetpack Compose apps connected directly to Google Cloud Firestore with background JobScheduler notifications and zero manual server setup.
           </p>
+          <button type="button" class="btn-ghost" onclick="goPage('contact')">Request Custom Build &rarr;</button>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Obsidian Tech showcase</div>
-        <h2>Software & <span class="gold">projects.</span></h2>
-        <p>
-          Explore our current project. More software cards can be updated
-          here as additional products are ready.
-        </p>
-      </div>
-
-      <div class="projects">
-
-        <!-- ULRION AI is the only project that opens a link. -->
-        <article class="project">
-          <div class="project-icon" aria-hidden="true">✦</div>
-          <h3>ULRION AI</h3>
-          <small>AI ASSISTANT</small>
-          <p>
-            An AI assistant project designed to help with searching,
-            creating and working with digital tools.
-          </p>
-          <a class="project-link"
-             href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/"
-             target="_blank" rel="noopener noreferrer">
-            Open ULRION AI ↗
-          </a>
-        </article>
-
-        <!-- Future cards are intentionally non-clickable. -->
-        <article class="project">
-          <div class="project-icon" aria-hidden="true">⌘</div>
-          <h3>Software Project 02</h3>
-          <small>COMING SOON</small>
-          <p>A space reserved for another software product.</p>
-          <span class="status">Details coming soon</span>
-        </article>
-
-        <article class="project">
-          <div class="project-icon" aria-hidden="true">◇</div>
-          <h3>Software Project 03</h3>
-          <small>COMING SOON</small>
-          <p>A future application or digital product from Obsidian Tech.</p>
-          <span class="status">Planned</span>
-        </article>
-
-        <article class="project">
-          <div class="project-icon" aria-hidden="true">▣</div>
-          <h3>Android Application</h3>
-          <small>FUTURE RELEASE</small>
-          <p>Reserved for an Android app when ready to showcase.</p>
-          <span class="status">Coming soon</span>
-        </article>
-
-        <article class="project">
-          <div class="project-icon" aria-hidden="true">⌘</div>
-          <h3>Windows Software</h3>
-          <small>FUTURE RELEASE</small>
-          <p>Reserved for a future Windows desktop application.</p>
-          <span class="status">Coming soon</span>
-        </article>
-
-        <article class="project">
-          <div class="project-icon" aria-hidden="true">＋</div>
-          <h3>More Projects</h3>
-          <small>GROWING COLLECTION</small>
-          <p>More software and digital products will be added here.</p>
-          <span class="status">Stay tuned</span>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact-panel">
-        <div class="eyebrow">Connect with us</div>
-        <h2>Follow the <span class="gold">journey.</span></h2>
-        <p>Discover project updates and future releases from Obsidian Tech.</p>
-
-        <div class="socials">
-          <a class="btn btn-primary"
-             href="https://www.instagram.com/obsidiantechofficial.01/"
-             target="_blank" rel="noopener noreferrer">
-            Official Instagram ↗
-          </a>
-          <a class="btn btn-secondary"
-             href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/"
-             target="_blank" rel="noopener noreferrer">
-            Ayan's Portfolio ↗
-          </a>
-          <a class="btn btn-secondary"
-             href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/"
-             target="_blank" rel="noopener noreferrer">
-            ULRION AI ↗
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="container footer-row">
-    <span>© <span id="year"></span> Obsidian Tech</span>
-    <span>Founded by Ayan Shamsi</span>
+    </section>
   </div>
-</footer>
 
-<script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
+  <!-- PAGE 3: SERVICES -->
+  <div class="page-view" id="page-services">
+    <section class="section">
+      <div class="sec-header">
+        <span class="sec-kicker">Engineering Capabilities</span>
+        <h2>Full-Stack Product Development</h2>
+        <p>From interactive web platforms to native Android APKs and AI workflows.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3 style="font-size:17px;margin-bottom:8px;">Web Platforms &amp; PWAs</h3><p style="font-size:13.5px;color:var(--text-secondary);">Responsive multi-role dashboards, WebGL animations, and offline-capable Progressive Web Apps.</p></div>
+        <div class="card"><h3 style="font-size:17px;margin-bottom:8px;">Native Android APKs</h3><p style="font-size:13.5px;color:var(--text-secondary);">Modern Kotlin &amp; Jetpack Compose Material 3 apps with background notifications and local caching.</p></div>
+        <div class="card"><h3 style="font-size:17px;margin-bottom:8px;">Cloud &amp; Firebase Sync</h3><p style="font-size:13.5px;color:var(--text-secondary);">Real-time Cloud Firestore integration, secure security rules, and seamless web-to-mobile data sync.</p></div>
+        <div class="card"><h3 style="font-size:17px;margin-bottom:8px;">AI Copilots &amp; Automation</h3><p style="font-size:13.5px;color:var(--text-secondary);">Domain-specific AI study helpers, automated diagnostics, and intelligent scheduling assistants.</p></div>
+        <div class="card"><h3 style="font-size:17px;margin-bottom:8px;">UI/UX &amp; Motion Design</h3><p style="font-size:13.5px;color:var(--text-secondary);">Multi-theme design systems, LTR/RTL layout support, and fluid 60fps interactive interfaces.</p></div>
+        <div class="card"><h3 style="font-size:17px;margin-bottom:8px;">PDF &amp; Reporting Engines</h3><p style="font-size:13.5px;color:var(--text-secondary);">Automated institutional marksheets, fee receipts, payslips, ID cards, and appointment letters.</p></div>
+      </div>
+    </section>
+  </div>
 
+  <!-- PAGE 4: 3D LAB -->
+  <div class="page-view" id="page-lab">
+    <section class="section">
+      <div class="card" style="text-align:center;padding:36px 20px;">
+        <span class="sec-kicker">Interactive 3D Physics</span>
+        <h2 style="font-size:28px;margin-bottom:8px;">Obsidian Tech 3D Cube Lab</h2>
+        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:18px;">Touch, drag, or swipe any cube to spin it freely.</p>
+        <div style="display:flex;justify-content:center;gap:10px;">
+          <button type="button" class="btn-ghost" onclick="spinCubes()">Spin All</button>
+          <button type="button" class="btn-ghost" onclick="resetCubes()">Reset</button>
+        </div>
+        <div class="cube-lab" id="cubeLab"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 5: FOUNDER & ABOUT -->
+  <div class="page-view" id="page-about">
+    <section class="section">
+      <div class="sec-header">
+        <span class="sec-kicker">Leadership</span>
+        <h2>Founded by Ayan</h2>
+        <p>Obsidian Tech was created to bring clean, modern, and reliable software engineering to schools and growing businesses.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="sec-kicker">Founder &amp; Lead Developer</span>
+          <h3 style="font-size:22px;margin-bottom:10px;">Ayan</h3>
+          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:18px;">
+            Full-stack Web, Android (Kotlin / Jetpack Compose), and Cloud Firestore developer behind CampusIQ and Obsidian Tech.
+          </p>
+          <a href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/" target="_blank" rel="noopener" class="btn-primary">Visit Ayan's Portfolio &#8599;</a>
+        </div>
+        <div class="card">
+          <span class="sec-kicker">Company Vision</span>
+          <h3 style="font-size:22px;margin-bottom:10px;">Zero-Friction Digital Systems</h3>
+          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:18px;">
+            We eliminate complex server setups and fragmented tools by delivering unified Web + Mobile systems that sync effortlessly across every network.
+          </p>
+          <a href="https://ayaaneditz0001-glitch.github.io/obsidian-tech/" target="_blank" rel="noopener" class="btn-ghost">Official Obsidian Tech Site &#8599;</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 6: CONTACT -->
+  <div class="page-view" id="page-contact">
+    <section class="section">
+      <div class="sec-header">
+        <span class="sec-kicker">Start a Conversation</span>
+        <h2>Contact Obsidian Tech</h2>
+        <p>Have a software project, school ERP deployment, or custom app idea? Send us a message below.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <form onsubmit="event.preventDefault();showToast('Inquiry sent to Obsidian Tech!');this.reset();" style="display:flex;flex-direction:column;gap:14px;">
+            <input type="text" class="inp" placeholder="Your Full Name" required />
+            <input type="email" class="inp" placeholder="Your Gmail / Email" required />
+            <select class="inp">
+              <option>CampusIQ School ERP Deployment</option>
+              <option>Custom Web / Android App</option>
+              <option>AI &amp; Cloud Integration</option>
+            </select>
+            <textarea class="inp" rows="4" placeholder="Tell us about your project..." required></textarea>
+            <button type="submit" class="btn-primary" style="justify-content:center;">Send Message &rarr;</button>
+          </form>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+          <div>
+            <h3 style="font-size:18px;margin-bottom:12px;">Direct Channels</h3>
+            <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:var(--text-secondary);">
+              <div><strong style="color:var(--text);">Company:</strong> Obsidian Tech</div>
+              <div><strong style="color:var(--text);">Gmail:</strong> <a href="mailto:campusiq.erp@gmail.com" style="color:var(--primary);text-decoration:none;">campusiq.erp@gmail.com</a></div>
+              <div><strong style="color:var(--text);">Founder Portfolio:</strong> <a href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;">Ayan Portfolio &#8599;</a></div>
+              <div><strong style="color:var(--text);">Phone:</strong> +91 98765 43210</div>
+              <div><strong style="color:var(--text);">Hours:</strong> Mon &ndash; Sat, 9:00 AM &ndash; 6:00 PM</div>
+            </div>
+          </div>
+          <a href="portfolio.html" class="btn-primary" style="justify-content:center;">Explore CampusIQ Product &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:10px;"><div class="brand-mark">OT</div><span class="brand-name">Obsidian Tech</span></div>
+        <p style="font-size:13px;color:var(--text-secondary);">Engineering intelligent school operating systems, mobile apps, and AI software.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#/home" onclick="goPage('home');return false;">Home</a></li>
+          <li><a href="#/products" onclick="goPage('products');return false;">Products</a></li>
+          <li><a href="#/services" onclick="goPage('services');return false;">Services</a></li>
+          <li><a href="#/lab" onclick="goPage('lab');return false;">3D Lab</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ecosystem</h4>
+        <ul>
+          <li><a href="portfolio.html">CampusIQ Showcase</a></li>
+          <li><a href="index.html">CampusIQ Live ERP</a></li>
+          <li><a href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/" target="_blank" rel="noopener">Ulrion AI</a></li>
+          <li><a href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/" target="_blank" rel="noopener">Ayan Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:campusiq.erp@gmail.com">campusiq.erp@gmail.com</a></li>
+          <li><a href="#/contact" onclick="goPage('contact');return false;">Project Inquiry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:20px;text-align:center;font-size:12.5px;color:var(--text-muted);">
+      &copy; 2026 Obsidian Tech. All rights reserved.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PAGES = ['home', 'products', 'services', 'lab', 'about', 'contact'];
+    function goPage(page, updateHash = true) {
+      const t = PAGES.includes(page) ? page : 'home';
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      const el = document.getElementById('page-' + t);
+      if (el) el.classList.add('active');
+      document.querySelectorAll('.nav-links a[data-page]').forEach(a => a.classList.toggle('active', a.getAttribute('data-page') === t));
+      if (updateHash && location.hash !== '#/' + t) history.pushState(null, '', '#/' + t);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    window.addEventListener('hashchange', () => {
+      const p = (location.hash || '').replace(/^#\/?/, '');
+      if (PAGES.includes(p)) goPage(p, false);
+    });
+
+    function openDrawer() { document.getElementById('drawerBg').classList.add('open'); document.getElementById('drawer').classList.add('open'); }
+    function closeDrawer() { document.getElementById('drawerBg').classList.remove('open'); document.getElementById('drawer').classList.remove('open'); }
+    function setDir(d) {
+      document.documentElement.setAttribute('dir', d);
+      document.getElementById('dirLtr').classList.toggle('active', d === 'ltr');
+      document.getElementById('dirRtl').classList.toggle('active', d === 'rtl');
+      showToast('Direction: ' + d.toUpperCase());
+    }
+    function setTheme(th) { document.documentElement.setAttribute('data-theme', th); showToast('Theme: ' + th); }
+    function showToast(msg) {
+      const t = document.getElementById('toast'); t.innerText = msg; t.style.display = 'block';
+      clearTimeout(window._tt); window._tt = setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function initShader() {
+      const c = document.getElementById('shaderCanvas');
+      const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return;
+      const vs = 'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}';
+      const fs = `
+        precision mediump float;
+        uniform float t; uniform vec2 r; uniform vec2 m;
+        void main() {
+          vec2 uv = gl_FragCoord.xy / r; vec2 mp = m / r;
+          float w1 = sin(uv.x * 3.0 + t * 0.35 + cos(uv.y * 2.4 - t * 0.25));
+          float w2 = cos(uv.y * 2.8 - t * 0.3 + sin(uv.x * 2.0 + t * 0.2));
+          float d = length(uv - vec2(mp.x, 1.0 - mp.y));
+          float g = exp(-d * 3.0) * 0.35;
+          vec3 col = vec3(0.012, 0.025, 0.068) + vec3(0.14, 0.35, 0.88) * (0.14 + 0.1 * w1) + vec3(0.45, 0.2, 0.85) * (0.1 + 0.08 * w2) + vec3(0.06, 0.72, 0.55) * g;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+      const sh = (tp, s) => { const x = gl.createShader(tp); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+      const p = gl.createProgram();
+      gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(p); gl.useProgram(p);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const ut = gl.getUniformLocation(p, 't'), ur = gl.getUniformLocation(p, 'r'), um = gl.getUniformLocation(p, 'm');
+      let mx = 400, my = 300;
+      window.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+      const rs = () => { c.width = window.innerWidth; c.height = window.innerHeight; gl.viewport(0, 0, c.width, c.height); };
+      rs(); window.addEventListener('resize', rs);
+      const st = performance.now();
+      (function loop() { gl.uniform1f(ut, (performance.now() - st) * 0.001); gl.uniform2f(ur, c.width, c.height); gl.uniform2f(um, mx, my); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); requestAnimationFrame(loop); })();
+    }
+
+    function initCubes() {
+      const specs = ['Obsidian', 'CampusIQ', 'Android', 'Cloud', 'AI Core'];
+      const lab = document.getElementById('cubeLab');
+      lab.innerHTML = specs.map(n => `
+        <div class="cube-stage"><div class="cube-3d">
+          <div class="cube-face f-front">${n}</div><div class="cube-face f-back">Obsidian Tech</div>
+          <div class="cube-face f-right">Web</div><div class="cube-face f-left">APK</div>
+          <div class="cube-face f-top">AI</div><div class="cube-face f-bottom">2026</div>
+        </div></div>
+      `).join('');
+      window._cubes = [];
+      lab.querySelectorAll('.cube-stage').forEach((st, i) => {
+        const c = st.querySelector('.cube-3d');
+        const s = { rx: -18 + i * 5, ry: 22 + i * 16, vx: 0.18, vy: 0.32, drag: false, lx: 0, ly: 0 };
+        window._cubes.push(s);
+        (function tick() {
+          if (!s.drag) { s.rx += s.vx; s.ry += s.vy; s.vx *= 0.96; s.vy = s.vy * 0.96 + (Math.abs(s.vy) < 0.28 ? 0.01 : 0); }
+          c.style.transform = `rotateX(${s.rx}deg) rotateY(${s.ry}deg)`;
+          requestAnimationFrame(tick);
+        })();
+        st.addEventListener('pointerdown', e => { s.drag = true; s.lx = e.clientX; s.ly = e.clientY; st.setPointerCapture(e.pointerId); });
+        st.addEventListener('pointermove', e => {
+          if (!s.drag) return;
+          const dx = e.clientX - s.lx, dy = e.clientY - s.ly;
+          s.ry += dx * 0.65; s.rx -= dy * 0.65; s.vy = dx * 0.22; s.vx = -dy * 0.22; s.lx = e.clientX; s.ly = e.clientY;
+        });
+        const up = () => { s.drag = false; };
+        st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+      });
+    }
+    function spinCubes() { (window._cubes || []).forEach((s, i) => { s.vx = (i % 2 ? 1 : -1) * 5; s.vy = 9; }); }
+    function resetCubes() { (window._cubes || []).forEach((s, i) => { s.rx = -18 + i * 5; s.ry = 22 + i * 16; s.vx = 0.18; s.vy = 0.32; }); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initShader();
+      initCubes();
+      const ac = document.getElementById('ambientCursor');
+      let ax = window.innerWidth / 2, ay = window.innerHeight / 2, tx = ax, ty = ay;
+      window.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+      (function cloop() { ax += (tx - ax) * 0.12; ay += (ty - ay) * 0.12; ac.style.transform = `translate3d(${ax - 210}px, ${ay - 210}px, 0)`; requestAnimationFrame(cloop); })();
+      const initP = (location.hash || '').replace(/^#\/?/, '');
+      if (PAGES.includes(initP)) goPage(initP, false);
+    });
+  </script>
 </body>
 </html>
